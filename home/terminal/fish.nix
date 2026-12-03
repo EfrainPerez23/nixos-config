@@ -52,6 +52,17 @@ in
       # Disable default greeting
       set -g fish_greeting ""
 
+      # Clear sudo prompt without password asterisks
+      set -gx SUDO_PROMPT "🔐 [sudo] password for %p: "
+
+      # Force a blinking I-beam cursor (DECSCUSR 5) across all terminals (Guake, IDE, GNOME Console)
+      function __ensure_blinking_cursor --on-event fish_prompt
+        if isatty stdout
+          printf '\e[5 q'
+        end
+      end
+      __ensure_blinking_cursor
+
       # Catppuccin Mocha color palette for Fish
       set -g fish_color_normal cdd6f4
       set -g fish_color_command 89b4fa

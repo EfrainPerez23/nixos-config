@@ -92,8 +92,8 @@ in
       };
 
       "org/guake/style" = {
-        cursor-blink-mode = mkInt32 1;
-        cursor-shape = mkInt32 1;
+        cursor-blink-mode = mkInt32 1; # 1: Blink on
+        cursor-shape = mkInt32 1; # 1: I-Beam (blinking vertical bar)
       };
 
       "org/guake/style/background" = {

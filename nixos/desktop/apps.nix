@@ -24,7 +24,7 @@ in
           commandLineArgs =
             if useVaapiFlags then
               [
-                "--enable-features=UseOzonePlatform,WaylandWindowDecorations,VaapiVideoDecodeLinuxGL,VaapiVideoDecoder,VaapiVideoEncoder,VaapiIgnoreDriverChecks,AcceleratedVideoDecodeLinuxGL"
+                "--enable-features=UseOzonePlatform,WaylandWindowDecorations,VaapiVideoDecodeLinuxGL,VaapiVideoDecoder,VaapiVideoEncoder,VaapiIgnoreDriverChecks,AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL"
                 "--ignore-gpu-blocklist"
                 "--enable-gpu-rasterization"
                 "--enable-zero-copy"
@@ -40,6 +40,7 @@ in
 
     (lib.mkIf cfg.antigravity.enable {
       environment.systemPackages = [
+        pkgs.antigravity-hub
         pkgs.antigravity-ide.fhs
       ];
     })

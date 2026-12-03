@@ -1,5 +1,5 @@
 # Catppuccin Mocha Purple Colloid GTK + GNOME Shell theme with custom
-# Accent Stripe (SwayNC-inspired) styling for top-right notification banners.
+# Accent Stripe (SwayNC-inspired) notifications and modern lock screen styling.
 
 { colloid-gtk-theme }:
 
@@ -21,5 +21,7 @@ base.overrideAttrs (old: {
     test -f "$shellCss"
     printf '\n' >> "$shellCss"
     cat ${./notifications.css} >> "$shellCss"
+    printf '\n' >> "$shellCss"
+    cat ${./lockscreen.css} >> "$shellCss"
   '';
 })
