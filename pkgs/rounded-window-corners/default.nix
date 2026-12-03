@@ -11,6 +11,7 @@ gnomeExtensions.rounded-window-corners-reborn.overrideAttrs (old: {
     extDir="$out/share/gnome-shell/extensions/rounded-window-corners@fxgn"
     ${python3}/bin/python3 ${./patch-rwc.py} \
       "$extDir/manager/event_handlers.js" \
-      "$extDir/manager/event_manager.js"
+      "$extDir/manager/event_manager.js" \
+      "$extDir/manager/utils.js"
   '';
 })

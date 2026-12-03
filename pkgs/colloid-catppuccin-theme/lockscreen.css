@@ -1,0 +1,231 @@
+/* ============================================================================
+ * Custom Lock Screen / Unlock Dialog Style (GNOME 51 + Catppuccin Mocha/Mauve)
+ * Overrides Colloid's legacy flat-underline StEntry rules and restores GNOME 51's
+ * prompt layout (preventing the `->` submit arrow from overlapping the password
+ * reveal icon when user-theme stays enabled in `unlock-dialog` mode).
+ * ============================================================================ */
+
+.login-dialog .login-dialog-prompt-layout,
+.unlock-dialog .login-dialog-prompt-layout {
+  width: 30em;
+  height: 550px;
+}
+
+.login-dialog .login-dialog-input-well,
+.unlock-dialog .login-dialog-input-well {
+  margin: 9px 0;
+}
+
+.login-dialog .login-dialog-prompt-entry-area,
+.unlock-dialog .login-dialog-prompt-entry-area {
+  margin: 0.5em 20px;
+}
+
+.login-dialog StEntry,
+.unlock-dialog StEntry,
+.login-dialog .login-dialog-prompt-entry,
+.unlock-dialog .login-dialog-prompt-entry {
+  height: auto;
+  min-height: 38px;
+  /* Reserve 46px on the right for GNOME 51's overlaid `->` next-button
+   * so it never overlaps the show-password eye icon (`StIcon.peek-password`). */
+  padding: 8px 46px 8px 14px;
+  border-radius: 12px;
+  background-color: rgba(30, 30, 46, 0.74);
+  border: 1px solid rgba(205, 214, 244, 0.18) !important;
+  box-shadow: 0 4px 16px rgba(17, 17, 27, 0.35) !important;
+  color: #cdd6f4;
+  caret-color: #cba6f7;
+  selection-background-color: rgba(203, 166, 247, 0.35);
+  selected-color: #cdd6f4;
+  transition-duration: 150ms;
+}
+
+.login-dialog .login-dialog-prompt-entry:rtl,
+.unlock-dialog .login-dialog-prompt-entry:rtl {
+  padding: 8px 14px 8px 46px;
+}
+
+.login-dialog .login-dialog-default-button-well,
+.unlock-dialog .login-dialog-default-button-well {
+  margin-right: 10px;
+}
+
+.login-dialog .login-dialog-default-button-well:rtl,
+.unlock-dialog .login-dialog-default-button-well:rtl {
+  margin-right: 0;
+  margin-left: 10px;
+}
+
+.login-dialog StEntry:hover,
+.unlock-dialog StEntry:hover,
+.login-dialog .login-dialog-prompt-entry:hover,
+.unlock-dialog .login-dialog-prompt-entry:hover {
+  background-color: rgba(49, 50, 68, 0.78);
+  border: 1px solid rgba(203, 166, 247, 0.45) !important;
+  color: #cdd6f4;
+}
+
+.login-dialog StEntry:focus,
+.unlock-dialog StEntry:focus,
+.login-dialog .login-dialog-prompt-entry:focus,
+.unlock-dialog .login-dialog-prompt-entry:focus {
+  background-color: rgba(30, 30, 46, 0.86);
+  border: 1px solid #cba6f7 !important;
+  box-shadow: inset 0 0 0 1px rgba(203, 166, 247, 0.85), 0 6px 20px rgba(17, 17, 27, 0.45) !important;
+  color: #cdd6f4;
+}
+
+.login-dialog StEntry:insensitive,
+.unlock-dialog StEntry:insensitive,
+.login-dialog .login-dialog-prompt-entry:insensitive,
+.unlock-dialog .login-dialog-prompt-entry:insensitive {
+  background-color: rgba(30, 30, 46, 0.45);
+  border: 1px solid rgba(205, 214, 244, 0.08) !important;
+  box-shadow: none !important;
+  color: rgba(205, 214, 244, 0.4);
+}
+
+.login-dialog StEntry StLabel.hint-text,
+.unlock-dialog StEntry StLabel.hint-text {
+  color: rgba(166, 173, 200, 0.65);
+}
+
+.login-dialog StEntry StIcon,
+.unlock-dialog StEntry StIcon {
+  color: #bac2de;
+}
+
+.login-dialog StEntry StIcon:hover,
+.unlock-dialog StEntry StIcon:hover {
+  color: #cba6f7;
+}
+
+/* GNOME 51 inline `->` submit arrow inside the password entry */
+.login-dialog .login-dialog-button.next-button,
+.unlock-dialog .login-dialog-button.next-button,
+.login-dialog-button.next-button {
+  min-width: 24px;
+  min-height: 24px;
+  padding: 4px;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #bac2de;
+}
+
+.login-dialog .login-dialog-button.next-button StIcon,
+.unlock-dialog .login-dialog-button.next-button StIcon,
+.login-dialog-button.next-button StIcon {
+  icon-size: 16px;
+}
+
+.login-dialog .login-dialog-button.next-button:hover,
+.unlock-dialog .login-dialog-button.next-button:hover,
+.login-dialog .login-dialog-button.next-button:focus,
+.unlock-dialog .login-dialog-button.next-button:focus,
+.login-dialog-button.next-button:hover,
+.login-dialog-button.next-button:focus {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #cba6f7;
+}
+
+.login-dialog .login-dialog-button.next-button:insensitive,
+.unlock-dialog .login-dialog-button.next-button:insensitive,
+.login-dialog-button.next-button:insensitive {
+  background-color: transparent !important;
+  border: none !important;
+  color: rgba(186, 194, 222, 0.3);
+}
+
+.login-dialog-bottom-button-group {
+  padding: 32px;
+  spacing: 16px;
+}
+
+.login-dialog .modal-dialog-button,
+.unlock-dialog .modal-dialog-button {
+  padding: 6px 18px;
+  border-radius: 10px;
+  color: #cdd6f4;
+  background-color: rgba(49, 50, 68, 0.72);
+  border: 1px solid rgba(205, 214, 244, 0.14);
+  box-shadow: none !important;
+}
+
+.login-dialog .modal-dialog-button:hover,
+.login-dialog .modal-dialog-button:focus,
+.unlock-dialog .modal-dialog-button:hover,
+.unlock-dialog .modal-dialog-button:focus {
+  color: #f5e0dc;
+  background-color: rgba(203, 166, 247, 0.24);
+  border-color: rgba(203, 166, 247, 0.6);
+}
+
+.login-dialog .modal-dialog-button:active,
+.unlock-dialog .modal-dialog-button:active {
+  color: #ffffff;
+  background-color: rgba(203, 166, 247, 0.36);
+  box-shadow: none !important;
+}
+
+.login-dialog .modal-dialog-button:default,
+.unlock-dialog .modal-dialog-button:default {
+  color: #1e1e2e;
+  background-color: #cba6f7;
+  border-color: #cba6f7;
+  font-weight: 700;
+}
+
+.login-dialog .modal-dialog-button:default:hover,
+.login-dialog .modal-dialog-button:default:focus,
+.unlock-dialog .modal-dialog-button:default:hover,
+.unlock-dialog .modal-dialog-button:default:focus {
+  color: #1e1e2e;
+  background-color: #d8b9fa;
+  border-color: #d8b9fa;
+}
+
+.login-dialog .cancel-button,
+.login-dialog .switch-user-button,
+.login-dialog .login-dialog-session-list-button,
+.unlock-dialog .cancel-button,
+.unlock-dialog .switch-user-button,
+.unlock-dialog .login-dialog-session-list-button,
+.unlock-dialog .login-dialog-button.a11y-button {
+  border-radius: 9999px;
+  background-color: rgba(30, 30, 46, 0.74);
+  border: 1px solid rgba(205, 214, 244, 0.16);
+  color: #cdd6f4;
+}
+
+.login-dialog .cancel-button:hover,
+.login-dialog .switch-user-button:hover,
+.login-dialog .login-dialog-session-list-button:hover,
+.unlock-dialog .cancel-button:hover,
+.unlock-dialog .switch-user-button:hover,
+.unlock-dialog .login-dialog-session-list-button:hover,
+.unlock-dialog .login-dialog-button.a11y-button:hover,
+.unlock-dialog .cancel-button:focus,
+.unlock-dialog .switch-user-button:focus,
+.unlock-dialog .login-dialog-session-list-button:focus,
+.unlock-dialog .login-dialog-button.a11y-button:focus {
+  background-color: rgba(203, 166, 247, 0.25);
+  border-color: #cba6f7;
+  color: #cdd6f4;
+}
+
+.user-widget-label {
+  color: #cdd6f4;
+}
+
+.login-dialog-prompt-label {
+  color: #bac2de;
+}
+
+.login-dialog .login-dialog-message-warning,
+.unlock-dialog .login-dialog-message-warning {
+  color: #f9e2af;
+}

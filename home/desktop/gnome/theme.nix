@@ -49,5 +49,26 @@ in
         center-new-windows = true;
       };
     };
+
+    # Reload GNOME Shell CSS in-place whenever `colloid-catppuccin-theme` changes
+    # (otherwise GNOME Shell keeps the previous CSS in memory until the next login).
+    home.activation.reloadShellTheme = lib.hm.dag.entryAfter [ "dconfSettings" ] ''
+      if [ -z "''${DRY_RUN:-}" ] && [ -n "''${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
+        stampFile="$HOME/.cache/nixos-shell-theme-path"
+        newTheme="${pkgs.custom.colloid-catppuccin-theme}"
+        oldTheme=""
+        if [ -f "$stampFile" ]; then
+          oldTheme="$(${pkgs.coreutils}/bin/cat "$stampFile" 2>/dev/null || true)"
+        fi
+
+        if [ "$oldTheme" != "$newTheme" ]; then
+          ${pkgs.coreutils}/bin/mkdir -p "$HOME/.cache"
+          ${pkgs.dconf}/bin/dconf write /org/gnome/shell/extensions/user-theme/name "'''" 2>/dev/null || true
+          ${pkgs.coreutils}/bin/sleep 0.3
+          ${pkgs.dconf}/bin/dconf write /org/gnome/shell/extensions/user-theme/name "'Colloid-Purple-Dark-Catppuccin'" 2>/dev/null || true
+          printf '%s\n' "$newTheme" > "$stampFile"
+        fi
+      fi
+    '';
   };
 }
