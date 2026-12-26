@@ -251,10 +251,12 @@ platform_js = replace_once(
     platform_js,
     "        this._settings_changed_callbacks = null;\n"
     "        this._themeContext = null;\n"
+    "        this._isolatedMonitor = null;\n"
     "        this._logger = logger;\n"
     "    }",
     "        this._settings_changed_callbacks = null;\n"
     "        this._themeContext = null;\n"
+    "        this._isolatedMonitor = null;\n"
     "        this._logger = logger;\n"
     "        this._backgroundGroup = null;\n"
     "        this._backgroundShade = null;\n"
@@ -358,6 +360,7 @@ platform_js = replace_once(
     "        if (this._settings.hide_panel)\n"
     "            this.showPanels(0);\n"
     "\n"
+    "        this._isolatedMonitor = null;\n"
     "        if (this._backgroundGroup)\n"
     "            this._backgroundGroup.destroy();\n"
     "        this._backgroundGroup = null;\n"
@@ -365,6 +368,7 @@ platform_js = replace_once(
     "        if (this._settings?.hide_panel)\n"
     "            this.showPanels(0);\n"
     "\n"
+    "        this._isolatedMonitor = null;\n"
     "        this._sweepBackgroundGroups();",
     "platform removeBackground() sweep",
 )

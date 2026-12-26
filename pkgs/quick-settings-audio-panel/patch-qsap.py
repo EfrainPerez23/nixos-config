@@ -347,8 +347,11 @@ old_replace_menu = """    replace_menu(panel, quick_settings, new_menu) {
         // there should be only one id, but let's be careful
         for (const id of old_menu._signalConnectionsByName?.["open-state-changed"] || [])
             old_menu.disconnect(id);
-        // let's hope there wasn't any other action
-        old_menu.actor.clear_actions();
+        // only remove the key controller added by `setMenu`: the menu actor also holds actions we
+        // don't own (e.g. the controller `St.FocusManager` adds to focus groups), and freeing those
+        // makes the shell crash when the actor is destroyed
+        // @ts-expect-error: private property of `PanelMenuButton`
+        old_menu.actor.remove_action(quick_settings._keyController);
         Main.layoutManager.uiGroup.remove_child(old_menu.actor);
         // undo changes done by `QuickSettingsMenu`
         Main.layoutManager.disconnect_object(old_menu);
@@ -436,14 +439,15 @@ with open(extension_path, "r") as f:
 old_device_patch = (
     '        slider._qsap_callback = slider._control.connect(signal_name, () => {\n'
     '            const device_id = slider._control.lookup_device_from_stream(slider._stream).get_id();\n'
+    '            slider._qsap_binding?.unbind();\n'
     '            // using the item\'s text allow for compatibility with extensions that changes it, let\'s hope this won\'t break\n'
-    '            slider._deviceItems\n'
+    '            slider._qsap_binding = slider._deviceItems\n'
     '                .get(device_id)\n'
     '                .label.bind_property("text", label, "text", GObject.BindingFlags.SYNC_CREATE);\n'
     '        });\n'
     '        if (slider._stream) {\n'
     '            const device_id = slider._control.lookup_device_from_stream(slider._stream).get_id();\n'
-    '            slider._deviceItems\n'
+    '            slider._qsap_binding = slider._deviceItems\n'
     '                .get(device_id)\n'
     '                .label.bind_property("text", label, "text", GObject.BindingFlags.SYNC_CREATE);\n'
     '        }'
@@ -452,13 +456,14 @@ new_device_patch = (
     '        slider._qsap_callback = slider._control.connect(signal_name, () => {\n'
     '            const device = slider._stream && slider._control.lookup_device_from_stream(slider._stream);\n'
     '            const device_item = device && slider._deviceItems.get(device.get_id());\n'
+    '            slider._qsap_binding?.unbind();\n'
     '            // using the item\'s text allow for compatibility with extensions that changes it, let\'s hope this won\'t break\n'
-    '            device_item?.label.bind_property("text", label, "text", GObject.BindingFlags.SYNC_CREATE);\n'
+    '            slider._qsap_binding = device_item?.label.bind_property("text", label, "text", GObject.BindingFlags.SYNC_CREATE);\n'
     '        });\n'
     '        if (slider._stream) {\n'
     '            const device = slider._stream && slider._control.lookup_device_from_stream(slider._stream);\n'
     '            const device_item = device && slider._deviceItems.get(device.get_id());\n'
-    '            device_item?.label.bind_property("text", label, "text", GObject.BindingFlags.SYNC_CREATE);\n'
+    '            slider._qsap_binding = device_item?.label.bind_property("text", label, "text", GObject.BindingFlags.SYNC_CREATE);\n'
     '        }'
 )
 
